@@ -38,3 +38,9 @@ rescan.ps1
 mcpsafe.toml
 simple_server.py
 test_servers/
+
+# Secrets
+.env
+.env.local
+*.pem
+*.key
