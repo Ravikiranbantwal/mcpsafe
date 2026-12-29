@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mcpsafe"
-version = "0.3.1"
+version = "0.3.2"
 description = "Live-runtime security and stress testing for MCP servers — adversarial payloads, load & concurrency, latency, auth bypass. SARIF output."
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -23,7 +23,7 @@ classifiers = [
     "Topic :: Software Development :: Testing",
 ]
 dependencies = [
-    "mcp>=1.0.0",
+    "mcp>=1.22,<2",
     "click>=8.0",
     "rich>=13.0",
     "jinja2>=3.0",
@@ -46,7 +46,7 @@ mcpsafe = "mcpsafe.cli:cli"
 Homepage = "https://github.com/Ravikiranbantwal/mcpsafe"
 Repository = "https://github.com/Ravikiranbantwal/mcpsafe"
 Issues = "https://github.com/Ravikiranbantwal/mcpsafe/issues"
-Documentation = "https://ravikiranbantwal.github.io/mcpsafe/mcpsafe-learning-guide.html"
+Documentation = "https://github.com/Ravikiranbantwal/mcpsafe#readme"
 Changelog = "https://github.com/Ravikiranbantwal/mcpsafe/releases"
 
 [tool.pytest.ini_options]
@@ -64,6 +64,10 @@ target-version = ["py311"]
 [tool.hatch.build.targets.wheel]
 packages = ["mcpsafe"]
 include = ["mcpsafe/**", "templates/**"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# Ship the HTML report template inside the installed package.
+"templates" = "mcpsafe/templates"
 
 [tool.hatch.build.targets.sdist]
 # Scan reports must never ship in the PyPI source download.

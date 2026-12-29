@@ -42,27 +42,6 @@ if defined AUTH_SECRET (
     echo   Skipped server-github ^(no credential^).
 )
 
-call :PromptAuth "cloudflare-docs" "Cloudflare API token for docs.mcp.cloudflare.com" "https://dash.cloudflare.com/profile/api-tokens"
-if defined AUTH_SECRET (
-    call :RunScanHeader "cloudflare-docs" http "https://docs.mcp.cloudflare.com/mcp" "Authorization" "Bearer !AUTH_SECRET!"
-) else (
-    echo   Skipped cloudflare-docs.
-)
-
-call :PromptAuth "cloudflare-observability" "Cloudflare API token for observability.mcp.cloudflare.com" "https://dash.cloudflare.com/profile/api-tokens"
-if defined AUTH_SECRET (
-    call :RunScanHeader "cloudflare-observability" http "https://observability.mcp.cloudflare.com/mcp" "Authorization" "Bearer !AUTH_SECRET!"
-) else (
-    echo   Skipped cloudflare-observability.
-)
-
-call :PromptAuth "stripe" "Stripe secret key (sk_test_... or sk_live_...)" "https://dashboard.stripe.com/test/apikeys"
-if defined AUTH_SECRET (
-    call :RunScanHeader "stripe" http "https://mcp.stripe.com/base" "Authorization" "Bearer !AUTH_SECRET!"
-) else (
-    echo   Skipped stripe.
-)
-
 echo.
 echo ============================================================
 echo                   MCPSAFE SCAN COMPLETE

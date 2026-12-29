@@ -72,36 +72,6 @@ $AuthTargets = @(
         EnvName   = "GITHUB_PERSONAL_ACCESS_TOKEN"
         Prompt    = "GitHub Personal Access Token (ghp_... or github_pat_...)"
         HelpUrl   = "https://github.com/settings/tokens"
-    },
-    @{
-        Name         = "cloudflare-docs"
-        Transport    = "http"
-        Target       = "https://docs.mcp.cloudflare.com/mcp"
-        InjectAs     = "header"
-        HeaderKey    = "Authorization"
-        HeaderPrefix = "Bearer "
-        Prompt       = "Cloudflare API token for docs.mcp.cloudflare.com"
-        HelpUrl      = "https://dash.cloudflare.com/profile/api-tokens"
-    },
-    @{
-        Name         = "cloudflare-observability"
-        Transport    = "http"
-        Target       = "https://observability.mcp.cloudflare.com/mcp"
-        InjectAs     = "header"
-        HeaderKey    = "Authorization"
-        HeaderPrefix = "Bearer "
-        Prompt       = "Cloudflare API token for observability.mcp.cloudflare.com"
-        HelpUrl      = "https://dash.cloudflare.com/profile/api-tokens"
-    },
-    @{
-        Name         = "stripe"
-        Transport    = "http"
-        Target       = "https://mcp.stripe.com/base"
-        InjectAs     = "header"
-        HeaderKey    = "Authorization"
-        HeaderPrefix = "Bearer "
-        Prompt       = "Stripe secret key (sk_test_... or sk_live_...)"
-        HelpUrl      = "https://dashboard.stripe.com/test/apikeys"
     }
 )
 
