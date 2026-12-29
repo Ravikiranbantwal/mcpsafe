@@ -77,7 +77,7 @@ class SarifReporter:
                     "tool": {
                         "driver": {
                             "name": "MCPSafe",
-                            "version": "0.3.1",
+                            "version": "0.3.2",
                             "informationUri": "https://github.com/Ravikiranbantwal/mcpsafe",
                             "rules": rules,
                         }

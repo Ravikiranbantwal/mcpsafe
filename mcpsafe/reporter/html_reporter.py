@@ -4,10 +4,10 @@ mcpsafe.reporter.html_reporter
 Renders a ``ScanReport`` to a self-contained, single-file HTML report using
 the Jinja2 template at ``templates/report.html.j2``.
 
-The template is located relative to the **package root** (the directory that
-contains the ``mcpsafe/`` folder), so this module resolves it via:
+The template is looked up in two places, in this order:
 
-    _TEMPLATE_DIR = Path(__file__).parent.parent.parent / "templates"
+    mcpsafe/templates/   — where a pip install puts it
+    templates/           — the project root, when running from source
 
 Filename format
 ---------------
@@ -38,8 +38,12 @@ from mcpsafe.tests._helpers import sanitise_server_string as _san
 # ---------------------------------------------------------------------------
 
 # This file lives at: mcpsafe/reporter/html_reporter.py
-# Project root is three levels up:  .../MCPSafe/
-_TEMPLATE_DIR: Path = Path(__file__).parent.parent.parent / "templates"
+# Installed wheels carry the template inside the package; a source checkout
+# keeps it at the project root, three levels up:  .../MCPSafe/templates
+_TEMPLATE_DIRS: tuple[Path, ...] = (
+    Path(__file__).parent.parent / "templates",
+    Path(__file__).parent.parent.parent / "templates",
+)
 
 
 # ---------------------------------------------------------------------------
@@ -225,7 +229,7 @@ class HtmlReporter:
         """Return (or lazily create) the Jinja2 ``Environment``."""
         if self._env is None:
             self._env = Environment(
-                loader=FileSystemLoader(str(_TEMPLATE_DIR)),
+                loader=FileSystemLoader([str(d) for d in _TEMPLATE_DIRS]),
                 autoescape=True,          # unconditional — never trust server strings
                 undefined=StrictUndefined,
                 trim_blocks=True,
