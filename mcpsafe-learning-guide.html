@@ -1528,7 +1528,7 @@ console.<span class="fn">print</span>(<span class="cls">Panel</span>(<span class
 ═══════════════════════════════════════════ -->
 <div class="section" id="tab-findings">
   <div class="section-title">📊 Real Findings from Real Servers</div>
-  <p class="section-sub">MCPSafe v0.3.1 scanned 13 real MCP servers — production Stripe, Cloudflare, GitHub, Anthropic reference servers, uvx demos. 9,341 tests · 0 CRITICAL · 29 HIGH · 522 MEDIUM.</p>
+  <p class="section-sub">MCPSafe v0.3.1 scanned 10 MCP servers — the open-source GitHub server, Anthropic reference servers, uvx demos. 7,082 tests · 0 CRITICAL · 29 HIGH · 349 MEDIUM.</p>
 
   <div class="findings-grid">
     <div class="finding-stat">
@@ -1542,12 +1542,6 @@ console.<span class="fn">print</span>(<span class="cls">Panel</span>(<span class
       <div class="fs-overall" style="color:#ea580c">HIGH</div>
       <div class="fs-counts">14 HIGH · 8 MEDIUM · 2 LOW</div>
       <div style="margin-top:8px"><div class="progress-bar"><div class="progress-fill" style="width:28%;background:#ea580c"></div></div></div>
-    </div>
-    <div class="finding-stat">
-      <div class="fs-server">Stripe Payments (live)</div>
-      <div class="fs-overall" style="color:#d97706">MEDIUM</div>
-      <div class="fs-counts">0 HIGH · 170 MEDIUM · 7 LOW</div>
-      <div style="margin-top:8px"><div class="progress-bar"><div class="progress-fill" style="width:18%;background:#d97706"></div></div></div>
     </div>
     <div class="finding-stat">
       <div class="fs-server">mcp-text-processor</div>
@@ -1597,18 +1591,6 @@ console.<span class="fn">print</span>(<span class="cls">Panel</span>(<span class
       <div class="fs-counts">0 HIGH · 38 MEDIUM · 5 LOW</div>
       <div style="margin-top:8px"><div class="progress-bar"><div class="progress-fill" style="width:8%;background:#d97706"></div></div></div>
     </div>
-    <div class="finding-stat">
-      <div class="fs-server">Cloudflare Docs MCP</div>
-      <div class="fs-overall" style="color:#d97706">MEDIUM</div>
-      <div class="fs-counts">0 HIGH · 2 MEDIUM · 4 LOW</div>
-      <div style="margin-top:8px"><div class="progress-bar"><div class="progress-fill" style="width:4%;background:#d97706"></div></div></div>
-    </div>
-    <div class="finding-stat">
-      <div class="fs-server">Cloudflare Observability</div>
-      <div class="fs-overall" style="color:#d97706">MEDIUM</div>
-      <div class="fs-counts">0 HIGH · 1 MEDIUM · 3 LOW</div>
-      <div style="margin-top:8px"><div class="progress-bar"><div class="progress-fill" style="width:3%;background:#d97706"></div></div></div>
-    </div>
   </div>
 
   <hr>
@@ -1633,11 +1615,6 @@ console.<span class="fn">print</span>(<span class="cls">Panel</span>(<span class
     <div class="attack-example">Tool "echo" (Latin) ✅ exists<br>Tool "еcho" (Cyrillic е, visually identical) → ACCEPTED without error ← MEDIUM</div>
   </div>
 
-  <div class="attack-card" style="border-color:#0891b2">
-    <div class="attack-name" style="color:#38bdf8">📏 Description Growth — Cloudflare Observability</div>
-    <div class="attack-desc">Between MCPSafe's first and second <code>list_tools()</code> calls (3 seconds apart), the <code>query_worker_observability</code> tool description grew from 1,001 to 1,603 characters. The first call received a truncated version (ending with "…"). Our fix correctly identifies this as CDN edge-truncation, not a rug-pull — and downgrades from CRITICAL to MEDIUM.</div>
-    <div class="attack-example">BEFORE (1001 chars): "...use the observability_keys and observability_values tools …"<br>AFTER (1603 chars): "...use the observability_keys and observability_values tools to confirm available filter fields..."</div>
-  </div>
 </div>
 
 <!-- ═══════════════════════════════════════════
